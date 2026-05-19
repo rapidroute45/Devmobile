@@ -24,7 +24,7 @@ export function ChangePasswordNewScreen() {
       {
         onSuccess: () => {
           Alert.alert("Password updated", "You can sign in with your new password.", [
-            { text: "OK", onPress: () => navigation.navigate("Home") },
+            { text: "OK", onPress: () => navigation.navigate("MainTabs") },
           ]);
         },
         onError: (error) => Alert.alert("Reset failed", getApiErrorMessage(error)),

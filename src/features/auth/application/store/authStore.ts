@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { registerAuthApiBridge } from "@/core/api/authBridge";
+import { disconnectRealtimeSocket } from "@/core/realtime/socketClient";
 import {
   clearAuthSession,
   persistAuthSession,
@@ -39,6 +40,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   logout: async () => {
+    disconnectRealtimeSocket();
     await clearAuthSession();
     set({ user: null, token: null, isAuthenticated: false });
   },

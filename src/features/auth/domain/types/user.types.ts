@@ -17,6 +17,9 @@ export type User = {
   emailVerified?: boolean;
   accountStatus?: string;
   createdAt?: string;
+  driverId?: string;
+  managerId?: string;
+  profileImageUrl?: string;
 };
 
 export type AuthSession = {

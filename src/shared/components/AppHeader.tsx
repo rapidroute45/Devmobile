@@ -6,15 +6,19 @@ import { typography } from "@/shared/theme/typography";
 type AppHeaderProps = {
   title?: string;
   onMenuPress?: () => void;
+  onBackPress?: () => void;
   onProfilePress?: () => void;
 };
 
 export function AppHeader({
   title = "Dispatch App",
   onMenuPress,
+  onBackPress,
   onProfilePress,
 }: AppHeaderProps) {
   const insets = useSafeAreaInsets();
+  const leadingAction = onBackPress ?? onMenuPress;
+  const leadingIcon = onBackPress ? "chevron-back" : "menu";
 
   return (
     <View
@@ -23,9 +27,13 @@ export function AppHeader({
     >
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center gap-3">
-          {onMenuPress ? (
-            <Pressable onPress={onMenuPress} className="rounded-lg p-2.5 active:bg-slate-100">
-              <Ionicons name="menu" size={28} color="#334155" />
+          {leadingAction ? (
+            <Pressable
+              onPress={leadingAction}
+              className="rounded-lg p-2.5 active:bg-slate-100"
+              accessibilityLabel={onBackPress ? "Go back" : "Open menu"}
+            >
+              <Ionicons name={leadingIcon} size={28} color="#334155" />
             </Pressable>
           ) : null}
           <Text className={typography.headerTitle}>{title}</Text>

@@ -14,7 +14,16 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.mobile"
+      "bundleIdentifier": "com.anonymous.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Dispatch needs your location to start routes and send live tracking updates.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Dispatch needs your location to start routes and send live tracking updates.",
+        "NSLocationAlwaysUsageDescription": "Dispatch needs your location for live route tracking while you are driving.",
+        "NSCameraUsageDescription": "Dispatch needs camera access to photograph the parking lot when you start a route.",
+        "NSPhotoLibraryUsageDescription": "Dispatch needs photo library access so you can attach a parking lot image.",
+        "NSPhotoLibraryAddUsageDescription": "Dispatch saves parking lot photos you capture during route start.",
+        "NSMicrophoneUsageDescription": "Dispatch may use the microphone when recording video with the camera."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -23,14 +32,34 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.mobile"
+      "package": "com.anonymous.mobile",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Dispatch needs your location to start routes and send live tracking updates.",
+          "locationAlwaysAndWhenInUsePermission": "Dispatch needs your location to start routes and send live tracking updates.",
+          "locationAlwaysPermission": "Dispatch needs your location for live route tracking while you are driving."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Dispatch needs photo library access so you can attach a parking lot image.",
+          "cameraPermission": "Dispatch needs camera access to photograph the parking lot when you start a route."
+        }
+      ]
     ]
   }
 }

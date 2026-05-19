@@ -1,13 +1,13 @@
 import { RefreshControl, ScrollView, View } from "react-native";
-import type { DrawerNavigationProp } from "@react-navigation/drawer";
-import { useNavigation } from "@react-navigation/native";
+import { DrawerActions, useNavigation } from "@react-navigation/native";
+import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import { useMeQuery } from "@/features/auth/application/queries/useMeQuery";
-import type { MainDrawerParamList } from "@/app/navigation/types";
+import type { MainTabParamList } from "@/app/navigation/types";
 import { AppHeader } from "@/shared/components/AppHeader";
 import { AppScreen } from "@/shared/components/AppScreen";
 import { UserInfoCard } from "@/shared/components/UserInfoCard";
 
-type Nav = DrawerNavigationProp<MainDrawerParamList, "Home">;
+type Nav = BottomTabNavigationProp<MainTabParamList, "Home">;
 
 export function HomeScreen() {
   const navigation = useNavigation<Nav>();
@@ -16,8 +16,8 @@ export function HomeScreen() {
   return (
     <AppScreen>
       <AppHeader
-        onMenuPress={() => navigation.openDrawer()}
-        onProfilePress={() => navigation.navigate("Profile")}
+        onMenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
+        onProfilePress={() => navigation.navigate("ProfileTab")}
       />
       <ScrollView
         contentContainerStyle={{ padding: 20, paddingBottom: 32 }}

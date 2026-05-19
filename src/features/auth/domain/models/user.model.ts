@@ -4,6 +4,22 @@ export function canManagePendingUsers(role: UserRole) {
   return role === "admin" || role === "dispatch-team";
 }
 
+export function canManageRoutes(role?: UserRole) {
+  return role === "admin" || role === "dispatch-team";
+}
+
+export function canManageSchedules(role?: UserRole) {
+  return role === "admin" || role === "dispatch-team";
+}
+
+export function isDriverRole(role?: UserRole) {
+  return role === "driver" || role === "team-driver";
+}
+
+export function isDispatchManagerRole(role?: UserRole) {
+  return role === "dispatch-team";
+}
+
 export function isUserStatus(value: unknown): value is UserStatus {
   return value === "PENDING" || value === "ACTIVE" || value === "REJECTED";
 }
@@ -46,6 +62,26 @@ export function toUser(raw: Record<string, unknown>, extras?: Partial<User>): Us
       : raw.createdAt instanceof Date
         ? raw.createdAt.toISOString()
         : undefined;
+  const driverId =
+    typeof raw.driverId === "string"
+      ? raw.driverId
+      : typeof raw.driver_id === "string"
+        ? raw.driver_id
+        : undefined;
+  const managerId =
+    typeof raw.managerId === "string"
+      ? raw.managerId
+      : typeof raw.manager_id === "string"
+        ? raw.manager_id
+        : undefined;
+  const profileImageUrl =
+    typeof raw.profileImageUrl === "string"
+      ? raw.profileImageUrl
+      : typeof raw.profile_image_url === "string"
+        ? raw.profile_image_url
+        : typeof raw.avatarUrl === "string"
+          ? raw.avatarUrl
+          : undefined;
 
   return {
     id,
@@ -57,5 +93,8 @@ export function toUser(raw: Record<string, unknown>, extras?: Partial<User>): Us
     emailVerified,
     accountStatus: extras?.accountStatus ?? accountStatus,
     createdAt,
+    driverId,
+    managerId,
+    profileImageUrl,
   };
 }

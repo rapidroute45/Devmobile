@@ -3,7 +3,11 @@ import { Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { MainDrawerParamList } from "@/app/navigation/types";
 import { useAuthStore } from "@/features/auth/application/store/authStore";
-import { canManagePendingUsers } from "@/features/auth/domain/models/user.model";
+import {
+  canManagePendingUsers,
+  canManageRoutes,
+  canManageSchedules,
+} from "@/features/auth/domain/models/user.model";
 import { typography } from "@/shared/theme/typography";
 
 type DrawerRoute = keyof MainDrawerParamList;
@@ -18,6 +22,8 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const showPending = Boolean(user && canManagePendingUsers(user.role));
+  const showRoutes = Boolean(user && canManageRoutes(user.role));
+  const showSchedules = Boolean(user && canManageSchedules(user.role));
   const { navigation, state } = props;
   const activeRoute = state.routes[state.index]?.name as DrawerRoute;
 
@@ -40,8 +46,10 @@ export function CustomDrawerContent(props: DrawerContentComponentProps) {
         <Text className={`mt-1 ${typography.drawerEmail}`}>{user?.email}</Text>
       </View>
 
-      {item("Home", "Home", "home-outline")}
+      {item("MainTabs", "Home", "home-outline")}
       {item("Profile", "Profile", "person-outline")}
+      {showRoutes ? item("Routes", "Routes", "map-outline") : null}
+      {showSchedules ? item("Schedules", "Schedules", "calendar-outline") : null}
       {showPending ? item("PendingUsers", "Pending users", "people-outline") : null}
       {item("ChangePasswordRequest", "Change password", "key-outline")}
 

@@ -1,19 +1,24 @@
 import { ScrollView, Text, View } from "react-native";
+import type { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
 import type { DrawerNavigationProp } from "@react-navigation/drawer";
-import { useNavigation } from "@react-navigation/native";
+import type { CompositeNavigationProp } from "@react-navigation/native";
+import { DrawerActions, useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { useAuthStore } from "@/features/auth/application/store/authStore";
 import { useMeQuery } from "@/features/auth/application/queries/useMeQuery";
 
-import type { MainDrawerParamList } from "@/app/navigation/types";
+import type { MainDrawerParamList, MainTabParamList } from "@/app/navigation/types";
 
 import { AppButton } from "@/shared/ui/AppButton";
 import { AppHeader } from "@/shared/components/AppHeader";
 import { AppScreen } from "@/shared/components/AppScreen";
 import { typography } from "@/shared/theme/typography";
 
-type Nav = DrawerNavigationProp<MainDrawerParamList, "Profile">;
+type Nav = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, "ProfileTab">,
+  DrawerNavigationProp<MainDrawerParamList>
+>;
 
 export function ProfileScreen() {
   const navigation = useNavigation<Nav>();
@@ -26,8 +31,8 @@ export function ProfileScreen() {
     <AppScreen>
       <AppHeader
         title="Profile"
-        onMenuPress={() => navigation.openDrawer()}
-        onProfilePress={() => navigation.navigate("Profile")}
+        onMenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
+        onProfilePress={() => navigation.navigate("ProfileTab")}
       />
 
       <ScrollView

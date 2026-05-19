@@ -8,22 +8,24 @@ import { PendingApprovalScreen } from "@/features/auth/presentation/screens/Pend
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
+function BootScreen() {
+  return (
+    <View className="flex-1 items-center justify-center bg-stone-50">
+      <ActivityIndicator color="#6366f1" />
+    </View>
+  );
+}
+
 export function RootNavigator() {
   const isHydrated = useAuthStore((s) => s.isHydrated);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const user = useAuthStore((s) => s.user);
 
-  if (!isHydrated) {
-    return (
-      <View className="flex-1 items-center justify-center bg-stone-50">
-        <ActivityIndicator color="#6366f1" />
-      </View>
-    );
-  }
-
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {!isAuthenticated ? (
+      {!isHydrated ? (
+        <Stack.Screen name="Boot" component={BootScreen} />
+      ) : !isAuthenticated ? (
         <Stack.Screen name="Auth" component={AuthNavigator} />
       ) : user?.status === "PENDING" ? (
         <Stack.Screen
